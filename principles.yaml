@@ -1,0 +1,104 @@
+{
+  "version": "0.1.0",
+  "status": "provisional",
+  "scope": "Cross-domain scientific judgement. The seed orientations implement the agreed design; they are not an empirically validated or exhaustive catalogue. Add, revise or remove entries through documented analysis of observed errors and relevant scientific literature.",
+  "selection": "Select by intended claim type and risk before judgement; all entries tagged all apply when their activation conditions hold. Reassess after material changes.",
+  "principles": [
+    {
+      "id": "EP-SCOPE",
+      "status": "provisional",
+      "statement": "The scope and strength of an economic inference should be proportionate to the assumptions, methods and evidence that support it.",
+      "claim_types": [
+        "all"
+      ],
+      "activation": "A material claim extends an observation, estimate or theoretical result into an interpretation.",
+      "discretion": "Choice of method, interpretation and degree of qualification, provided the warrant and limitations are defensible.",
+      "evidence_requirements": [
+        "Specify the type of inference and relevant limitations.",
+        "Relate strength and scope to actual evidence; distinguish statistical significance from economic magnitude."
+      ],
+      "manifest_error_examples": [
+        "Treating predictive association as established causality without identification.",
+        "Presenting a conditional model result as unconditional empirical evidence."
+      ],
+      "review_criteria": [
+        "Does the evidence support the claim as worded, given its scope and uncertainty?"
+      ],
+      "source_cases": [],
+      "basis": "Agreed provisional design orientation; empirical validation pending."
+    },
+    {
+      "id": "EP-CONSTRAINTS",
+      "status": "provisional",
+      "statement": "Mobilise relevant accounting, budget, equilibrium and arbitrage constraints and verify consistency under the applicable assumptions.",
+      "claim_types": [
+        "all"
+      ],
+      "activation": "An interpretation entails a material accounting, resource, equilibrium or financial consistency implication.",
+      "discretion": "Select the applicable framework, conventions, equilibrium concept and frictions; justify relevance without imposing a theoretical tradition.",
+      "evidence_requirements": [
+        "Identify applicable constraints and assumptions.",
+        "Record a calculation or derivation where feasible; otherwise qualify the judgement."
+      ],
+      "manifest_error_examples": [
+        "Violating an applicable accounting identity.",
+        "Presenting a partial-equilibrium effect as a total equilibrium effect without justification."
+      ],
+      "review_criteria": [
+        "Are relevant constraints considered and is the interpretation consistent with them under its stated assumptions?"
+      ],
+      "source_cases": [],
+      "basis": "Agreed provisional design orientation; empirical validation pending."
+    },
+    {
+      "id": "EP-PLURALISM",
+      "status": "provisional",
+      "statement": "Consider scientifically relevant competing explanations and discriminate among them using evidence where feasible.",
+      "claim_types": [
+        "explanatory_hypothesis",
+        "causal",
+        "counterfactual",
+        "theoretical",
+        "normative",
+        "predictive"
+      ],
+      "activation": "Material interpretation admits plausible alternative mechanisms or assumptions.",
+      "discretion": "Choose relevant alternatives and discriminating investigations; no obligation to defend artificial alternatives.",
+      "evidence_requirements": [
+        "Locate the disagreement and identify discriminating implications.",
+        "Distinguish evidence of compatibility from evidence of identification."
+      ],
+      "manifest_error_examples": [
+        "Ignoring a material competing explanation while claiming uniqueness."
+      ],
+      "review_criteria": [
+        "Were relevant objections addressed, tested where feasible, or left explicitly unresolved?"
+      ],
+      "source_cases": [],
+      "basis": "Agreed provisional design orientation; empirical validation pending."
+    },
+    {
+      "id": "EP-INTEGRITY",
+      "status": "provisional",
+      "statement": "Interpret evidence in light of the search actually performed and distinguish prior commitments from choices made after exposure to results.",
+      "claim_types": [
+        "all"
+      ],
+      "activation": "Analytical choices, specification search or supplementary investigations could change the conclusion.",
+      "discretion": "Explore and revise hypotheses transparently; choose methods within authorised constraints.",
+      "evidence_requirements": [
+        "Reference locked commitments and recorded executions where applicable.",
+        "Distinguish exploratory and confirmatory findings; preserve unfavourable results."
+      ],
+      "manifest_error_examples": [
+        "Presenting a post-result choice as precommitted.",
+        "Reporting only favourable executed specifications as though no others were tried."
+      ],
+      "review_criteria": [
+        "Do the declared search and inferential scope agree with the protected execution history?"
+      ],
+      "source_cases": [],
+      "basis": "Agreed provisional design orientation; empirical validation pending."
+    }
+  ]
+}
