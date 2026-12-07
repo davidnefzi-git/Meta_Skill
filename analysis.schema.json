@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:meta-skill:analysis:0.1",
+  "$id": "urn:meta-skill:analysis:0.2",
   "title": "Scientific analysis records (one record per document)",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "study_id": {
       "type": "string",
@@ -39,6 +39,10 @@
     },
     "payload": {
       "type": "object"
+    },
+    "run_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
     }
   },
   "required": [
@@ -1088,5 +1092,61 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "claim",
+              "argument",
+              "judgement",
+              "objection",
+              "review",
+              "synthesis"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "run_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "investigation"
+          },
+          "payload": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "proposed",
+                  "declined"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "run_ref"
+        ]
+      }
+    }
+  ]
 }

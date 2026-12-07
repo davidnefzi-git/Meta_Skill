@@ -76,3 +76,7 @@ Validate the filter with human economists during the proof of concept. Pilot par
 - Smit et al. (2024), Should We Be Going MAD? A Look at Multi-Agent Debate Strategies for LLMs, ICML, https://proceedings.mlr.press/v235/smit24a.html.
 
 These references motivate design and comparisons; they do not establish efficacy for economic analysis.
+
+## Executable interface
+
+[HOST.md](HOST.md) defines the external study layout, manifest interface and commands. [Role handoffs](references/roles.md) and [analysis guidance](references/analysis.md) are normative companions to SKILL.md. The checker verifies structure and referential/record invariants, not economic correctness or actual host isolation. Schema 0.2.0 links agent records to prior run declarations; an externally trusted manifest is required to check receipt hashes, roles and ordering. Do not equate a passing check with scientific acceptance.

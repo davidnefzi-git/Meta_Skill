@@ -13,7 +13,7 @@ Apply across economic domains, primarily to interpretation of results. When aske
 
 ## Before forming a judgement
 
-Read [protocol.md](protocol.md) and select applicable entries from [principles.yaml](principles.yaml) according to the question, intended claim type and risks. Load the relevant principles before forming material judgements; revisit them before changing the scope of a claim. Do not treat the provisional registry as exhaustive.
+Read [protocol.md](protocol.md), consult [analysis guidance](references/analysis.md) and select applicable entries from [principles.yaml](principles.yaml) according to the question, intended claim type and risks. Load the relevant principles before forming material judgements; revisit them before changing the scope of a claim. Do not treat the provisional registry as exhaustive.
 
 Distinguish epistemic principles from theoretical, empirical and institutional knowledge. Preserve the assumptions, provenance and domain of validity of such knowledge. Any factual or institutional premise material to a conclusion must be supported by an identifiable, verifiable source; otherwise it remains declared and the conclusion must reflect that limitation.
 
@@ -45,4 +45,4 @@ Present rejected arguments and grounds for rejection to the economist. Preserve 
 
 The economist retains final scientific authority. Request an explicit decision where appropriate and preserve the decision and its stated grounds via the host. Never invent human acceptance.
 
-The host enforces isolation, permissions, record integrity and execution provenance. This skill cannot supply or attest those guarantees. Do not describe a run as compliant when required guarantees are absent.
+For an external host, use [integration instructions](HOST.md) and the executable contract checker; [role handoffs](references/roles.md) define role-specific responsibilities. The host enforces isolation, permissions, record integrity and execution provenance. This skill cannot supply or attest those guarantees. Do not describe a run as compliant when required guarantees are absent.

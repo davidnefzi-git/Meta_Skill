@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:meta-skill:evidence:0.1",
+  "$id": "urn:meta-skill:evidence:0.2",
   "title": "Scientific Evidence Package",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "package_id": {
       "type": "string",
