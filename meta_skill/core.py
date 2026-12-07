@@ -282,7 +282,16 @@ class Study:
         keys = set()
         for item in v["assessments"]:
             ar = self.record(ident, item["argument_ref"], "argument")
-            self.record(ident, item["claim_ref"], "claim")
+            claim = self.record(ident, item["claim_ref"], "claim")
+            for target in (ar, claim):
+                if target and not set(target["package_refs"]) <= set(r["package_refs"]):
+                    self.err(ident, "Review omits package referenced by argument or claim")
+            if claim:
+                candidates = {p["id"] for p in select_principles(
+                    claim["payload"]["claim_types"])["principles"]}
+                reviewer_run = self.records.get(r.get("run_ref"), {})
+                if not candidates <= set(reviewer_run.get("payload", {}).get("principle_refs", [])):
+                    self.err(ident, "Reviewer did not load applicable candidate principles")
             if ar and ar["payload"]["claim_ref"] != item["claim_ref"]:
                 self.err(ident, "Assessment claim does not match argument")
             key = (item["argument_ref"], item["claim_ref"])
@@ -307,10 +316,11 @@ class Study:
         if not isinstance(m, dict) or m.get("study_id") != self.study_id:
             self.err("manifest", "Study mismatch")
             return
-        for k in ("packages", "evidence", "records"):
-            if not isinstance(m.get(k), dict):
-                self.err("manifest", "Missing map: " + k)
-        if self.errors:
+        missing = [k for k in ("packages", "evidence", "records")
+                   if not isinstance(m.get(k), dict)]
+        for k in missing:
+            self.err("manifest", "Missing map: " + k)
+        if missing:
             return
         if set(m["packages"]) != set(self.packages) or set(m["records"]) != set(self.records):
             self.err("manifest", "Study omits or adds records relative to full trusted manifest")
@@ -330,7 +340,8 @@ class Study:
             seq, role, context = receipt.get("seq"), receipt.get("role"), receipt.get("context_ref")
             if type(seq) is not int or seq < 0 or seq in seqs:
                 self.err(ident, "Invalid/duplicate receipt sequence")
-            seqs.add(seq)
+            if type(seq) is int:
+                seqs.add(seq)
             if not isinstance(context, str) or not context:
                 self.err(ident, "Missing receipt context")
             v, kind = r["payload"], r["kind"]

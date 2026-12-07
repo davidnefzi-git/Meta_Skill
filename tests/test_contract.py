@@ -174,5 +174,44 @@ class ContractTests(unittest.TestCase):
                       "grounds":"test","evidence_refs":["E"],"principle_refs":IDS}})
         self.assertTrue(any("no locked commitment" in e for e in Study(p,r).validate()))
 
+
+    def test_commitment_exposure_chronology(self):
+        p,r,m=fixture()
+        p[0]["items"].append({"evidence_id":"LOCK","kind":"commitment",
+          "description":"Test commitment", "provenance":{"status":"attested","authority":"host",
+                "record_ref":"LOCK-EVENT","artifact_ref":"lock"}})
+        m["packages"]["P"]=digest(p[0])
+        m["evidence"]["LOCK"]={"sha256":digest(p[0]["items"][-1]),"record_ref":"LOCK-EVENT","seq":8}
+        for ident in ("V1","V2"):
+            find(r,ident)["payload"]["snapshot_ref"]=snapshot_id(p)
+            m["records"][ident]["sha256"]=digest(find(r,ident))
+        j={"schema_version":VERSION,"study_id":"TEST","record_id":"J","package_refs":["P"],
+           "kind":"judgement","run_ref":"R","payload":{"decision":"test","material_reason":"test",
+            "regime":"confirmatory","exposed_to_results":True,"commitment_refs":["LOCK"],
+            "alternatives":[],"grounds":"test","evidence_refs":["E"],"principle_refs":IDS}}
+        r.append(j)
+        m["records"]["J"]={"sha256":digest(j),"role":"analyst","context_ref":"CTX-R","seq":99,
+                           "first_result_exposure_seq":7}
+        self.assertTrue(any("before exposure" in e for e in Study(p,r,m).validate()))
+        m["evidence"]["LOCK"]["seq"]=1
+        self.assertEqual(Study(p,r,m).validate(),[])
+
+    def test_review_loads_principles(self):
+        p,r,m=fixture()
+        find(r,"V")["payload"]["principle_refs"]=[]
+        self.assertTrue(any("Reviewer did not load" in e for e in Study(p,r).validate()))
+
+    def test_generic_across_domain_labels(self):
+        for module in ("forecasting","nowcasting","structural_modelling","causal_econometrics",
+                       "semi_structural_econometrics","report_writing"):
+            with self.subTest(module=module):
+                p,r,m=fixture()
+                p[0]["module"]=module
+                m["packages"]["P"]=digest(p[0])
+                for ident in ("V1","V2"):
+                    find(r,ident)["payload"]["snapshot_ref"]=snapshot_id(p)
+                    m["records"][ident]["sha256"]=digest(find(r,ident))
+                self.assertEqual(Study(p,r,m).validate("S1"),[])
+
 if __name__=="__main__":
     unittest.main()
